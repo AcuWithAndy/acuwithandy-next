@@ -59,7 +59,7 @@ export default function Navbar() {
         <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-6 px-6 py-5 md:px-8 xl:gap-x-12">
           <a
             href="/"
-            className="shrink-0 whitespace-nowrap text-xl leading-none text-white md:text-[1.35rem] lg:text-[1.45rem]"
+            className="shrink-0 whitespace-nowrap text-2xl leading-none text-white md:text-[1.35rem] lg:text-[1.45rem]"
             style={{ fontFamily: "var(--font-heading)" }}
           >
             Andy Boehm, LAc.
@@ -218,7 +218,7 @@ export default function Navbar() {
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 rounded-full bg-[#F1FFE0] px-3 py-2 text-center text-xs font-medium leading-tight text-[#1F2A24] transition hover:bg-[#E2F5C8]"
+            className="flex-1 rounded-full bg-[#F1FFE0] px-3 py-3 text-center text-sm font-medium leading-tight text-[#1F2A24] transition hover:bg-[#E2F5C8]"
           >
             Book Appointment
           </a>
@@ -226,7 +226,7 @@ export default function Navbar() {
             href={INSURANCE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 rounded-full bg-[#EFEBFA] px-3 py-2 text-center text-xs font-medium leading-tight text-[#4A4368] transition hover:bg-[#E2D9F3]"
+            className="flex-1 rounded-full bg-[#EFEBFA] px-3 py-3 text-center text-sm font-medium leading-tight text-[#4A4368] transition hover:bg-[#E2D9F3]"
           >
             Verify Insurance
           </a>
