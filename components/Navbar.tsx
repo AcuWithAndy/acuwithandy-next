@@ -213,6 +213,24 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+        <div className="mx-auto flex max-w-7xl gap-2 px-6 pb-3 sm:hidden">
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 rounded-full bg-[#F1FFE0] px-3 py-2 text-center text-xs font-medium leading-tight text-[#1F2A24] transition hover:bg-[#E2F5C8]"
+          >
+            Book Appointment
+          </a>
+          <a
+            href={INSURANCE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 rounded-full bg-[#EFEBFA] px-3 py-2 text-center text-xs font-medium leading-tight text-[#4A4368] transition hover:bg-[#E2D9F3]"
+          >
+            Verify Insurance
+          </a>
+        </div>
       </nav>
 
       <div
