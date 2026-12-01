@@ -12,12 +12,38 @@ export default function Navbar() {
   const [mobileFaqOpen, setMobileFaqOpen] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    document.body.style.overflow = menuOpen || faqOpen ? "hidden" : "";
 
     return () => {
       document.body.style.overflow = "";
     };
-  }, [menuOpen]);
+  }, [menuOpen, faqOpen]);
+
+  useEffect(() => {
+    if (!faqOpen && !menuOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setFaqOpen(false);
+        setMenuOpen(false);
+      }
+    };
+    const closeOnResize = () => {
+      if (window.innerWidth < 1280) {
+        setFaqOpen(false);
+      } else {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    window.addEventListener("resize", closeOnResize);
+
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("resize", closeOnResize);
+    };
+  }, [faqOpen, menuOpen]);
 
   const links = [
     ["Home", "/"],
@@ -29,7 +55,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="relative z-50 w-full border-b border-white/10 bg-[#5B767B]">
+      <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#5B767B]">
         <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-6 px-6 py-5 md:px-8 xl:gap-x-12">
           <a
             href="/"
@@ -55,6 +81,8 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setFaqOpen(!faqOpen)}
+                  aria-expanded={faqOpen}
+                  aria-controls="desktop-faq-drawer"
                   className="flex items-center gap-1 whitespace-nowrap transition hover:text-white/75"
                 >
                   FAQ
@@ -67,23 +95,6 @@ export default function Navbar() {
                   </span>
                 </button>
 
-                {faqOpen && (
-                  <div className="absolute right-0 top-full z-[9999] mt-6 w-64 overflow-hidden rounded-2xl border border-[#E6E2D8] bg-white shadow-2xl">
-                    <a
-                      href="/faq/general"
-                      className="block whitespace-nowrap border-b border-[#E6E2D8] px-4 py-3 text-sm font-medium text-[#1F2A24] transition hover:bg-[#FCFCF8] hover:text-[#4A4368]"
-                    >
-                      General FAQ
-                    </a>
-
-                    <a
-                      href="/faq/herbal-medicine"
-                      className="block whitespace-nowrap px-4 py-3 text-sm font-medium text-[#1F2A24] transition hover:bg-[#FCFCF8] hover:text-[#4A4368]"
-                    >
-                      Herbal Medicine FAQ
-                    </a>
-                  </div>
-                )}
               </div>
             </div>
           </div>
@@ -193,6 +204,8 @@ export default function Navbar() {
 
             <button
               onClick={() => setMenuOpen(true)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu-drawer"
               className="text-3xl leading-none text-white"
               aria-label="Open menu"
             >
@@ -203,142 +216,175 @@ export default function Navbar() {
       </nav>
 
       <div
-        className={`fixed inset-0 z-[999] overflow-y-auto bg-[#5B767B] transition-all duration-500 xl:hidden ${
-          menuOpen
-            ? "translate-x-0 opacity-100"
-            : "pointer-events-none translate-x-full opacity-0"
+        className={`fixed inset-0 z-[999] hidden xl:block ${
+          faqOpen ? "" : "pointer-events-none"
         }`}
       >
-        <div className="flex h-full flex-col px-8 pb-10 pt-10">
-          <div className="mb-14 flex items-center justify-between">
+        <button
+          type="button"
+          aria-label="Close FAQ menu"
+          tabIndex={faqOpen ? 0 : -1}
+          onClick={() => setFaqOpen(false)}
+          className={`absolute inset-0 h-full w-full bg-black/30 transition-opacity duration-300 ${
+            faqOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <aside
+          id="desktop-faq-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="FAQ menu"
+          aria-hidden={!faqOpen}
+          inert={!faqOpen}
+          className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-[#FCFCF8] px-8 py-10 shadow-2xl transition-transform duration-300 sm:px-12 ${
+            faqOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="mb-16 flex items-center justify-between border-b border-[#E6E2D8] pb-6">
+            <h2 className="text-3xl text-[#1F2A24]" style={{ fontFamily: "var(--font-heading)" }}>
+              Frequently Asked Questions
+            </h2>
             <button
-              onClick={() => setMenuOpen(false)}
-              className="text-5xl font-light leading-none text-white"
-              aria-label="Close menu"
+              type="button"
+              onClick={() => setFaqOpen(false)}
+              className="ml-4 text-4xl font-light leading-none text-[#1F2A24] transition hover:text-[#4A4368]"
+              aria-label="Close FAQ menu"
             >
               ×
             </button>
+          </div>
 
+          <nav className="flex flex-col">
             <a
-              href="/"
-              onClick={() => setMenuOpen(false)}
-              className="whitespace-nowrap text-xl leading-none text-white"
+              href="/faq/general"
+              onClick={() => setFaqOpen(false)}
+              className="border-b border-[#E6E2D8] py-6 text-2xl text-[#1F2A24] transition hover:text-[#4A4368]"
+            >
+              General FAQ <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/faq/herbal-medicine"
+              onClick={() => setFaqOpen(false)}
+              className="py-6 text-2xl text-[#1F2A24] transition hover:text-[#4A4368]"
+            >
+              Herbal Medicine FAQ <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </aside>
+      </div>
+
+      <div
+        className={`fixed inset-0 z-[999] xl:hidden ${
+          menuOpen ? "" : "pointer-events-none"
+        }`}
+      >
+        <button
+          type="button"
+          aria-label="Close menu"
+          tabIndex={menuOpen ? 0 : -1}
+          onClick={() => setMenuOpen(false)}
+          className={`absolute inset-0 h-full w-full bg-black/30 transition-opacity duration-300 ${
+            menuOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <aside
+          id="mobile-menu-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Main menu"
+          aria-hidden={!menuOpen}
+          inert={!menuOpen}
+          className={`absolute inset-y-0 right-0 flex w-[88vw] max-w-sm flex-col overflow-y-auto bg-[#5B767B] px-7 pb-8 pt-6 text-white shadow-2xl transition-transform duration-500 ${
+            menuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex h-full flex-col">
+            <div className="mb-8 flex items-center justify-end">
+              <button
+                onClick={() => setMenuOpen(false)}
+                className="text-4xl font-light leading-none text-white"
+                aria-label="Close menu"
+              >
+                ×
+              </button>
+            </div>
+
+            <div
+              className="flex flex-col gap-5 text-2xl leading-tight text-white"
               style={{ fontFamily: "var(--font-heading)" }}
             >
-              Andy Boehm, LAc.
-            </a>
-
-            <div className="w-10" />
-          </div>
-
-          <div
-            className="flex flex-col gap-6 text-4xl leading-none text-[#FCFCF8] sm:text-5xl"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            {links.map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                onClick={() => setMenuOpen(false)}
-                className="group flex items-center justify-between transition hover:text-white"
-              >
-                <span>{label}</span>
-                <span>→</span>
-              </a>
-            ))}
-
-            <div>
-              <button
-                type="button"
-                onClick={() => setMobileFaqOpen(!mobileFaqOpen)}
-                className="flex w-full items-center justify-between transition hover:text-white"
-              >
-                <span>FAQ</span>
-                <span
-                  className={`text-2xl transition-transform duration-300 ${
-                    mobileFaqOpen ? "rotate-180" : ""
-                  }`}
+              {links.map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  className="transition hover:text-white/75"
                 >
-                  ▼
-                </span>
-              </button>
+                  {label}
+                </a>
+              ))}
 
-              {mobileFaqOpen && (
-                <div className="ml-6 mt-5 flex flex-col gap-5 text-3xl text-[#FCFCF8]/80">
-                  <a
-                    href="/faq/general"
-                    onClick={() => setMenuOpen(false)}
-                    className="transition hover:text-white"
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setMobileFaqOpen(!mobileFaqOpen)}
+                  className="flex w-full items-center justify-between transition hover:text-white/75"
+                >
+                  <span>FAQ</span>
+                  <span
+                    className={`text-base transition-transform duration-300 ${
+                      mobileFaqOpen ? "rotate-180" : ""
+                    }`}
                   >
-                    General FAQ
-                  </a>
+                    ▼
+                  </span>
+                </button>
 
-                  <a
-                    href="/faq/herbal-medicine"
-                    onClick={() => setMenuOpen(false)}
-                    className="transition hover:text-white"
-                  >
-                    Herbal Medicine FAQ
-                  </a>
-                </div>
-              )}
+                {mobileFaqOpen && (
+                  <div className="ml-4 mt-4 flex flex-col gap-4 text-lg text-white/80">
+                    <a
+                      href="/faq/general"
+                      onClick={() => setMenuOpen(false)}
+                      className="transition hover:text-white"
+                    >
+                      General FAQ
+                    </a>
+
+                    <a
+                      href="/faq/herbal-medicine"
+                      onClick={() => setMenuOpen(false)}
+                      className="transition hover:text-white"
+                    >
+                      Herbal Medicine FAQ
+                    </a>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
 
-          <div className="flex-1" />
+            <div className="flex-1" />
 
-          <div className="flex translate-y-8 gap-5">
             <a
-              href="https://instagram.com/acuwithandy"
+              href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 text-2xl text-white transition hover:bg-white hover:text-[#5B767B]"
+              onClick={() => setMenuOpen(false)}
+              className="mt-10 rounded-full bg-[#F1FFE0] py-5 text-center text-lg font-medium text-[#1F2A24] transition hover:bg-[#E2F5C8]"
             >
-              <FaInstagram />
+              Book Appointment
             </a>
 
             <a
-              href="https://facebook.com/profile.php?id=61571352335709"
+              href={INSURANCE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 text-2xl text-white transition hover:bg-white hover:text-[#5B767B]"
+              onClick={() => setMenuOpen(false)}
+              className="mt-3 rounded-full bg-[#EFEBFA] py-5 text-center text-lg font-medium text-[#4A4368] transition hover:bg-[#E2D9F3]"
             >
-              <FaFacebookF />
-            </a>
-
-            <a
-              href="https://tiktok.com/@acuwithandy"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="TikTok"
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 text-2xl text-white transition hover:bg-white hover:text-[#5B767B]"
-            >
-              <FaTiktok />
+              Verify Insurance
             </a>
           </div>
-
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMenuOpen(false)}
-            className="mt-10 rounded-full bg-[#F1FFE0] py-5 text-center text-lg font-medium text-[#1F2A24] transition hover:bg-[#E2F5C8]"
-          >
-            Book Appointment
-          </a>
-
-          <a
-            href={INSURANCE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMenuOpen(false)}
-            className="mt-3 rounded-full bg-[#EFEBFA] py-5 text-center text-lg font-medium text-[#4A4368] transition hover:bg-[#E2D9F3]"
-          >
-            Verify Insurance
-          </a>
-        </div>
+        </aside>
       </div>
     </>
   );
