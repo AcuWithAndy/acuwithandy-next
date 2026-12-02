@@ -25,6 +25,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: "https://www.acuwithandy.com/first-visit",
     },
     {
+      url: "https://www.acuwithandy.com/tcm-dermatology",
+    },
+    {
       url: "https://www.acuwithandy.com/eczema",
     },
     {

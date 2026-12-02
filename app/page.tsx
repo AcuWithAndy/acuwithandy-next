@@ -113,6 +113,12 @@ export default function Home() {
                 Explore our approach to treating common dermatological
                 conditions using acupuncture, Chinese herbal medicine,
                 nutrition, and lifestyle modifications.
+                <a
+                  href="/tcm-dermatology"
+                  className="mt-4 block text-sm font-semibold uppercase tracking-[0.12em] text-[#435F64] underline underline-offset-4"
+                >
+                  Explore TCM Dermatology →
+                </a>
               </p>
             </div>
 

@@ -29,7 +29,7 @@ export default function Navbar() {
       }
     };
     const closeOnResize = () => {
-      if (window.innerWidth < 1280) {
+      if (window.innerWidth < 1536) {
         setFaqOpen(false);
       } else {
         setMenuOpen(false);
@@ -47,6 +47,7 @@ export default function Navbar() {
 
   const links = [
     ["Home", "/"],
+    ["TCM Dermatology", "/tcm-dermatology"],
     ["Services", "/services"],
     ["About Me", "/about-me"],
     ["Blog", "/blog"],
@@ -56,7 +57,7 @@ export default function Navbar() {
   return (
     <>
       <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#5B767B]">
-        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-6 px-6 py-5 md:px-8 xl:gap-x-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-6 px-6 py-5 md:px-8 2xl:gap-x-12">
           <a
             href="/"
             className="shrink-0 whitespace-nowrap text-2xl leading-none text-white md:text-[1.35rem] lg:text-[1.45rem]"
@@ -65,7 +66,7 @@ export default function Navbar() {
             Andy Boehm, LAc.
           </a>
 
-          <div className="hidden justify-start xl:flex">
+          <div className="hidden justify-start 2xl:flex">
             <div className="flex items-center gap-4 text-xs tracking-wide text-white lg:gap-6">
               {links.map(([label, href]) => (
                 <a
@@ -77,7 +78,7 @@ export default function Navbar() {
                 </a>
               ))}
 
-              <div className="relative xl:mr-12">
+              <div className="relative 2xl:mr-12">
                 <button
                   type="button"
                   onClick={() => setFaqOpen(!faqOpen)}
@@ -99,7 +100,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div className="hidden items-center gap-3 xl:flex">
+          <div className="hidden items-center gap-3 2xl:flex">
             <div className="flex items-center gap-4 border-r border-white/20 pr-5">
               <a
                 href="https://instagram.com/acuwithandy"
@@ -151,7 +152,7 @@ export default function Navbar() {
             </a>
           </div>
 
-          <div className="col-start-3 flex items-center justify-self-end gap-2 xl:hidden">
+          <div className="col-start-3 flex items-center justify-self-end gap-2 2xl:hidden">
             <div className="hidden items-center gap-3 border-r border-white/20 pr-3 md:flex">
               <a
                 href="https://instagram.com/acuwithandy"
@@ -234,7 +235,7 @@ export default function Navbar() {
       </nav>
 
       <div
-        className={`fixed inset-0 z-[999] hidden xl:block ${
+        className={`fixed inset-0 z-[999] hidden 2xl:block ${
           faqOpen ? "" : "pointer-events-none"
         }`}
       >
@@ -292,7 +293,7 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`fixed inset-0 z-[999] xl:hidden ${
+        className={`fixed inset-0 z-[999] 2xl:hidden ${
           menuOpen ? "" : "pointer-events-none"
         }`}
       >

@@ -41,7 +41,11 @@ const conditions = [
   },
 ];
 
-export default function ConditionCarousel() {
+export default function ConditionCarousel({
+  darkControls = false,
+}: {
+  darkControls?: boolean;
+}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -79,6 +83,10 @@ export default function ConditionCarousel() {
     });
   };
 
+  const controlClass = darkControls
+    ? "flex h-11 w-11 items-center justify-center rounded-full border border-white/60 text-white transition hover:bg-white hover:text-[#5B767B] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-white"
+    : "flex h-11 w-11 items-center justify-center rounded-full border border-[#5B767B]/40 text-[#435F64] transition hover:bg-[#5B767B] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#435F64]";
+
   return (
     <div>
       <div className="mb-4 flex justify-end gap-3">
@@ -87,7 +95,7 @@ export default function ConditionCarousel() {
           aria-label="Show previous dermatology conditions"
           onClick={() => scroll(-1)}
           disabled={!canScrollLeft}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#5B767B]/40 text-[#435F64] transition hover:bg-[#5B767B] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#435F64]"
+          className={controlClass}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
             <path d="m15 18-6-6 6-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -98,7 +106,7 @@ export default function ConditionCarousel() {
           aria-label="Show more dermatology conditions"
           onClick={() => scroll(1)}
           disabled={!canScrollRight}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#5B767B]/40 text-[#435F64] transition hover:bg-[#5B767B] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#435F64]"
+          className={controlClass}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
             <path d="m9 18 6-6-6-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
