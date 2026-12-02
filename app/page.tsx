@@ -111,7 +111,7 @@ export default function Home() {
 
               <p className="max-w-xl border-l border-[#5B767B]/50 pl-6 text-lg leading-8 text-[#1F2A24]/80 md:text-xl">
                 Explore our approach to treating common dermatological
-                conditions using acupuncture, Chinese herbal medicine,
+                symptoms using acupuncture, Chinese herbal medicine,
                 nutrition, and lifestyle modifications.
                 <a
                   href="/tcm-dermatology"
