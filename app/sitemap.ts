@@ -3,35 +3,34 @@ import { getPosts } from "@/lib/blog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts();
+  const baseUrl = "https://www.acuwithandy.com";
+
+  const publicPages = [
+    "",
+    "/about-me",
+    "/acne",
+    "/blog",
+    "/contact",
+    "/eczema",
+    "/faq/general",
+    "/faq/herbal-medicine",
+    "/first-visit",
+    "/notice-of-privacy-practices",
+    "/privacy",
+    "/psoriasis",
+    "/rosacea",
+    "/services",
+    "/skin-infections",
+    "/tcm-dermatology",
+    "/terms",
+    "/urticaria",
+  ];
+
   return [
-    { url: "https://www.acuwithandy.com/blog" },
-    ...posts.map(post => ({ url: `https://www.acuwithandy.com/blog/${post.slug}`, lastModified: post.publishedAt })),
-    {
-      url: "https://www.acuwithandy.com",
-    },
-    {
-      url: "https://www.acuwithandy.com/services",
-    },
-    {
-      url: "https://www.acuwithandy.com/about-me",
-    },
-    {
-      url: "https://www.acuwithandy.com/contact",
-    },
-    {
-      url: "https://www.acuwithandy.com/faq",
-    },
-    {
-      url: "https://www.acuwithandy.com/first-visit",
-    },
-    {
-      url: "https://www.acuwithandy.com/tcm-dermatology",
-    },
-    {
-      url: "https://www.acuwithandy.com/eczema",
-    },
-    {
-      url: "https://www.acuwithandy.com/psoriasis",
-    },
+    ...publicPages.map((path) => ({ url: `${baseUrl}${path}` })),
+    ...posts.map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: post.publishedAt,
+    })),
   ];
 }
