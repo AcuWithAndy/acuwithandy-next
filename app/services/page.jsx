@@ -104,6 +104,13 @@ export default function ServicesPage() {
       <main className="bg-[#EFEBFA] text-[#1F2A24]">
         <section className="px-6 py-20">
           <div className="mx-auto max-w-6xl">
+            <h1
+              className="mb-12 text-balance text-center text-4xl leading-tight md:text-5xl"
+              style={{ fontFamily: "var(--font-heading)" }}
+            >
+              General Services
+            </h1>
+
             <div className="grid gap-8 md:grid-cols-2">
               {services.map((service) => (
                 <div
