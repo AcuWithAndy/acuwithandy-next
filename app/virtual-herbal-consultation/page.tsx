@@ -42,6 +42,11 @@ const steps = [
 
 const faqs = [
   {
+    question: "What video platform is used for my virtual consultation?",
+    answer:
+      "All virtual consultations are held over Google Meet. A link will be provided by email just before the appointment time.",
+  },
+  {
     question: "How much will my herbs cost?",
     answer:
       "The $90 fee covers the 30-minute consultation. Herbal formulas are billed separately through Kamwo Herbal Pharmacy; the cost depends on the formula.",
