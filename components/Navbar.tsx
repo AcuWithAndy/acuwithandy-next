@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 import { BOOKING_URL } from "@/lib/booking";
 
@@ -10,6 +10,9 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(false);
   const [mobileFaqOpen, setMobileFaqOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const servicesMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen || faqOpen ? "hidden" : "";
@@ -45,11 +48,36 @@ export default function Navbar() {
     };
   }, [faqOpen, menuOpen]);
 
-  const links = [
-    ["Home", "/"],
+  useEffect(() => {
+    if (!servicesOpen) return;
+
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (!servicesMenuRef.current?.contains(event.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setServicesOpen(false);
+    };
+
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", closeOnOutsideClick);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [servicesOpen]);
+
+  const leadingLinks = [["Home", "/"]];
+
+  const serviceLinks = [
+    ["General Services", "/services"],
     ["TCM Dermatology", "/tcm-dermatology"],
     ["Virtual Herbal Consultation", "/virtual-herbal-consultation"],
-    ["Services", "/services"],
+  ];
+
+  const links = [
     ["About Me", "/about-me"],
     ["Blog", "/blog"],
     ["Contact", "/contact"],
@@ -69,6 +97,54 @@ export default function Navbar() {
 
           <div className="hidden justify-start 2xl:flex">
             <div className="flex items-center gap-4 text-xs tracking-wide text-white lg:gap-6">
+              {leadingLinks.map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="whitespace-nowrap transition hover:text-white/75"
+                >
+                  {label}
+                </a>
+              ))}
+
+              <div ref={servicesMenuRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setServicesOpen(!servicesOpen)}
+                  aria-expanded={servicesOpen}
+                  aria-controls="desktop-services-menu"
+                  className="flex items-center gap-1 whitespace-nowrap transition hover:text-white/75"
+                >
+                  Services
+                  <span
+                    aria-hidden="true"
+                    className={`text-xs transition-transform ${
+                      servicesOpen ? "rotate-180" : ""
+                    }`}
+                  >
+                    ▼
+                  </span>
+                </button>
+
+                {servicesOpen && (
+                  <div
+                    id="desktop-services-menu"
+                    className="absolute left-1/2 top-full z-50 mt-4 flex w-72 -translate-x-1/2 flex-col rounded-2xl border border-[#E6E2D8] bg-[#FCFCF8] p-2 text-sm tracking-normal text-[#1F2A24] shadow-xl"
+                  >
+                    {serviceLinks.map(([label, href]) => (
+                      <a
+                        key={label}
+                        href={href}
+                        onClick={() => setServicesOpen(false)}
+                        className="rounded-xl px-4 py-3 transition hover:bg-[#EFEBFA] hover:text-[#4A4368]"
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {links.map(([label, href]) => (
                 <a
                   key={label}
@@ -333,6 +409,51 @@ export default function Navbar() {
               className="flex flex-col gap-5 text-2xl leading-tight text-white"
               style={{ fontFamily: "var(--font-heading)" }}
             >
+              {leadingLinks.map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  className="transition hover:text-white/75"
+                >
+                  {label}
+                </a>
+              ))}
+
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                  aria-expanded={mobileServicesOpen}
+                  className="flex w-full items-center justify-between transition hover:text-white/75"
+                >
+                  <span>Services</span>
+                  <span
+                    aria-hidden="true"
+                    className={`text-base transition-transform duration-300 ${
+                      mobileServicesOpen ? "rotate-180" : ""
+                    }`}
+                  >
+                    ▼
+                  </span>
+                </button>
+
+                {mobileServicesOpen && (
+                  <div className="ml-4 mt-4 flex flex-col gap-4 text-lg text-white/80">
+                    {serviceLinks.map(([label, href]) => (
+                      <a
+                        key={label}
+                        href={href}
+                        onClick={() => setMenuOpen(false)}
+                        className="transition hover:text-white"
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {links.map(([label, href]) => (
                 <a
                   key={label}
