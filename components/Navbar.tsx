@@ -48,6 +48,7 @@ export default function Navbar() {
   const links = [
     ["Home", "/"],
     ["TCM Dermatology", "/tcm-dermatology"],
+    ["Virtual Herbal Consultation", "/virtual-herbal-consultation"],
     ["Services", "/services"],
     ["About Me", "/about-me"],
     ["Blog", "/blog"],

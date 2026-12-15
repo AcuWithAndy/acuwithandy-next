@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/tcm-dermatology",
     "/terms",
     "/urticaria",
+    "/virtual-herbal-consultation",
   ];
 
   return [

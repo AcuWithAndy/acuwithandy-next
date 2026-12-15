@@ -32,6 +32,7 @@ export default function ServicesPage() {
         "Detailed assessment and pattern diagnosis",
         "Customized herbal formula prescription",
       ],
+      detailsLink: "/virtual-herbal-consultation",
       note: "Herbal formulas are billed separately and fulfilled through Kamwo Herbal Pharmacy in New York City. Prescriptions may be picked up, messenger-delivered within Manhattan, or shipped.",
       action: {
         label: "Book Appointment",
@@ -171,6 +172,15 @@ export default function ServicesPage() {
                       className="mt-8 inline-flex w-fit items-center justify-center rounded-full bg-[#F1FFE0] px-8 py-4 font-medium text-[#1F2A24] transition hover:bg-[#E2F5C8]"
                     >
                       {service.action.label}
+                    </a>
+                  )}
+
+                  {service.detailsLink && (
+                    <a
+                      href={service.detailsLink}
+                      className="mt-4 inline-flex w-fit font-medium text-[#52676B] underline underline-offset-4 transition hover:text-[#1F2A24]"
+                    >
+                      Explore virtual consultations
                     </a>
                   )}
 
